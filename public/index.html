@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>WiFi Send - Compartir archivos por WiFi</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%93%A1%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">📡</span>
+        <div>
+          <h1>WiFi Send</h1>
+          <p class="subtitle">Comparte archivos por la red local. Sin Internet.</p>
+        </div>
+      </div>
+      <div class="status" id="status">
+        <span class="dot"></span><span id="statusText">Conectando...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card connect">
+        <div class="connect-info">
+          <h2>Conecta otro dispositivo</h2>
+          <p>
+            Asegurate de estar en la misma red WiFi y abre esta URL en cualquier dispositivo:
+          </p>
+          <div class="url-box">
+            <code id="serverUrl">http://...</code>
+            <button id="copyUrl" class="btn btn-ghost" title="Copiar URL">Copiar</button>
+          </div>
+        </div>
+        <div class="qr-wrap">
+          <img id="qr" alt="QR para conectarse" />
+          <span class="hint">Escanea desde el celular</span>
+        </div>
+      </section>
+
+      <section class="card drop" id="dropzone">
+        <input id="fileInput" type="file" multiple hidden />
+        <div class="drop-inner">
+          <div class="drop-icon">⬆️</div>
+          <h2>Arrastra archivos aqui</h2>
+          <p>o</p>
+          <button class="btn btn-primary" id="pickBtn">Elegir archivos</button>
+          <p class="hint">Fotos, videos, documentos, audio... Lo que quieras.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="files-head">
+          <h2>Archivos disponibles</h2>
+          <span class="badge" id="count">0</span>
+        </div>
+        <ul id="fileList" class="file-list"></ul>
+        <p id="emptyMsg" class="empty">Aun no hay archivos. Sube algo para empezar.</p>
+      </section>
+
+      <section id="progressArea" class="card progress-area" hidden>
+        <h2>Subiendo</h2>
+        <ul id="progressList" class="progress-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <small
+        >Servido localmente desde tu equipo. Los archivos viven en
+        <code>./uploads</code>.</small
+      >
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
